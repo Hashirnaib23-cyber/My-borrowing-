@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0757d9">
+<title>My Borrowing Tracker</title>
+<style>
+:root{--blue:#0757d9;--blue2:#0b74ff;--nav:#063a9d;--bg:#eef5ff;--card:#fff;--text:#102653;--muted:#6f7f9f;--line:#dce7f7;--green:#079b67;--red:#ef2525;--orange:#f59a17;--purple:#7047e8}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea{font:inherit}.app{min-height:100vh;display:flex}.sidebar{width:190px;background:linear-gradient(180deg,#073b9f,#062e7c);color:#fff;padding:24px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{text-align:center;font-weight:800;font-size:18px;line-height:1.1;margin-bottom:28px}.brand-icon{width:48px;height:48px;border-radius:15px;background:#1674f5;display:grid;place-items:center;margin:0 auto 9px;font-size:25px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#fff;border:0;text-align:left;border-radius:11px;padding:11px 10px;font-weight:700;cursor:pointer}.nav button.active,.nav button:hover{background:#1472f4}.quick{margin-top:auto;background:#1264df;border-radius:14px;padding:14px}.quick h3{margin:0 0 12px;font-size:14px}.qrow{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #ffffff25;font-size:12px}.qrow b{font-size:15px}.main{flex:1;min-width:0}.topbar{height:64px;background:linear-gradient(90deg,#0759df,#0875ff);display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#fff}.hamb{font-size:27px}.top-actions{display:flex;gap:10px;align-items:center}.search-top{font-size:24px}.add-top{border:0;border-radius:11px;padding:11px 16px;background:#0459d8;color:#fff;font-weight:800;box-shadow:0 3px 8px #003f9d55;cursor:pointer}.content{max-width:1050px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;min-height:calc(100vh - 64px);padding:22px 22px 30px}.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.welcome h1{font-size:24px;margin:0 0 4px}.welcome p{margin:0;color:var(--muted)}.date{color:#60718f;font-size:13px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat{border:1px solid var(--line);border-radius:14px;padding:15px 16px;position:relative;overflow:hidden}.stat.blue{background:linear-gradient(135deg,#fff,#f2f7ff)}.stat.green{background:linear-gradient(135deg,#fff,#f0fff9)}.stat.purple{background:linear-gradient(135deg,#fff,#f7f3ff)}.stat-title{font-size:13px;color:var(--muted)}.stat-value{font-size:25px;font-weight:850;margin-top:7px}.stat.blue .stat-value{color:var(--blue2)}.stat.green .stat-value{color:var(--green)}.stat.purple .stat-value{color:var(--purple)}.section{border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden}.section-head{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line)}.section-head h2{font-size:17px;margin:0}.tools{display:flex;gap:8px}.tools input{width:220px;margin:0;padding:9px 11px;border:1px solid #cddbf0;border-radius:9px;font-size:13px}.filter{border:0;background:#eaf2ff;color:#0757d9;border-radius:9px;padding:9px 12px;font-weight:800}.person{padding:12px 15px;border-top:1px solid var(--line)}.person:first-child{border-top:0}.person-head{display:grid;grid-template-columns:1.2fr 1.2fr .8fr .8fr .8fr auto;gap:10px;align-items:center}.person-id{display:flex;gap:9px;align-items:center}.avatar{width:35px;height:35px;border-radius:50%;background:#1472f4;color:#fff;display:grid;place-items:center;font-weight:800}.name{font-weight:800}.thing{font-size:12px;color:var(--muted);margin-top:2px}.col{font-size:12px;color:#587093}.col b{display:block;font-size:14px;margin-top:3px;color:var(--text)}.borrowed b{color:var(--blue2)}.paid b{color:var(--green)}.remaining b{color:var(--red)}.person-actions{display:flex;gap:5px}.person-actions button{border:0;background:#eef4ff;color:#145bc8;border-radius:8px;padding:7px;font-size:12px;cursor:pointer}.pay-first{background:#fffaf1;border:1px solid #ffe0a8}.pay-first .section-head{border-bottom-color:#ffe0a8}.warning-title{color:#d47700}.priority-row{display:flex;align-items:center;justify-content:space-between;padding:10px 15px;border-top:1px solid #ffe7bd;gap:10px}.priority-row:first-child{border-top:0}.priority-left{display:flex;align-items:center;gap:10px;min-width:0}.rank{width:27px;height:27px;border-radius:50%;background:#ff9417;color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}.priority-row .remaining{font-weight:800;color:var(--red)}.priority-btn{border:1px solid #ffd59a;background:#fff1dd;color:#c87500;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.bottom-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.recent,.overall{border:1px solid var(--line);border-radius:14px;padding:14px}.recent h2,.overall h2{font-size:16px;margin:0 0 10px}.recent-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.recent-row:first-of-type{border-top:0}.recent-row b{color:var(--green)}.overall-row{display:flex;justify-content:space-between;padding:8px 0;font-size:13px}.overall-row b{font-size:16px}.overall-row:last-child b{color:var(--purple)}.reset-corner{position:fixed;right:15px;bottom:15px;z-index:50;border:0;background:#ef2b2b;color:#fff;border-radius:10px;padding:10px 15px;font-weight:800;box-shadow:0 5px 15px #0003}.form-card{margin-bottom:16px}.form-card form{display:grid;gap:10px}.form-card label{display:block;font-size:13px;font-weight:700}.form-card input,.form-card textarea{display:block;width:100%;margin-top:6px;padding:10px;border-radius:9px;border:1px solid #c9d9f2;background:#fff;color:var(--text)}.form-card .primary{background:linear-gradient(135deg,#1264e8,#0849bb);color:#fff;width:100%;border:0;border-radius:10px;padding:12px;font-weight:800;cursor:pointer}.empty{text-align:center;color:var(--muted);padding:25px}.hidden{display:none}.small{font-size:12px;color:var(--muted);margin-top:7px}.danger{color:var(--red)}.nav button{font-size:13px}
+@media(max-width:800px){.sidebar{width:70px;padding:15px 8px}.brand{font-size:0}.brand-icon{margin-bottom:20px}.nav button{font-size:0;text-align:center}.nav button::first-letter{font-size:20px}.quick{display:none}.content{border-radius:0;padding:18px 12px}.person-head{grid-template-columns:1.5fr .9fr .9fr .9fr auto}.person-head>.col:nth-child(2){display:none}.bottom-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.topbar{padding:0 12px}.welcome{align-items:flex-start}.date{display:none}.summary{grid-template-columns:1fr}.person-head{grid-template-columns:1fr auto}.person-head>.col{display:none}.tools input{width:145px}.bottom-grid{grid-template-columns:1fr}.content{padding:14px 9px}.welcome h1{font-size:20px}.person-actions{flex-wrap:wrap}}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Borrowing Tracker">
+<link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+<button class="reset-corner" id="resetAll">↻ Reset All</button>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><div class="brand-icon">💳</div>My Borrowing<br>Tracker</div>
+<div class="nav">
+<button class="active">⌂ &nbsp; Dashboard</button><button>♙ &nbsp; People & Items</button><button id="navAdd">⊕ &nbsp; Add New</button><button>▤ &nbsp; Payments</button><button>⚠️ &nbsp; Pay First</button><button>▥ &nbsp; Statistics</button><button>◇ &nbsp; Categories</button><button>⚙ &nbsp; Settings</button><button id="exportBtn">☁ &nbsp; Backup / Export</button>
+</div>
+<div class="quick"><h3>Quick Summary</h3><div class="qrow"><span>People</span><b id="qPeople">0</b></div><div class="qrow"><span>Items</span><b id="qItems">0</b></div><div class="qrow"><span>Payments</span><b id="qPayments">0</b></div></div>
+</aside>
+<main class="main">
+<div class="topbar"><span class="hamb">☰</span><div class="top-actions"><span class="search-top">⌕</span><button class="add-top" id="showForm">＋ Add New</button></div></div>
+<div class="content">
+<div class="welcome"><div><h1>Welcome back, Hashir! 👋</h1><p>Here's your borrowing overview.</p></div><div class="date" id="today">▣ &nbsp; Today</div></div>
+<div class="summary">
+<div class="stat blue"><div class="stat-title">Total Borrowed</div><div class="stat-value" id="totalBorrowed">0 AFN</div></div>
+<div class="stat green"><div class="stat-title">Total Paid</div><div class="stat-value" id="totalPaid">0 AFN</div></div>
+<div class="stat purple"><div class="stat-title">Total Remaining</div><div class="stat-value" id="totalRemaining">0 AFN</div></div>
+</div>
+
+<div class="section form-card">
+<form id="form" class="hidden" style="padding:15px">
+<label>Person's name<input id="name" required placeholder="e.g. Ahmad"></label>
+<label>What I got from them<input id="thing" required placeholder="e.g. iPhone, cash, laptop"></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<label>Total borrowed<input id="borrowed" type="number" min="0.01" step="0.01" required placeholder="50000"></label>
+<label>Already paid<input id="paid" type="number" min="0" step="0.01" value="0" required placeholder="0"></label>
+</div>
+<label>Notes (optional)<textarea id="notes" rows="2" placeholder="Anything you want to remember"></textarea></label>
+<label style="display:flex;align-items:center;gap:8px"><input id="priority" type="checkbox" style="width:19px;margin:0;accent-color:#1264e8"> Mark as ⚠️ <b>Pay First</b></label>
+<div style="display:flex;gap:8px;margin-top:13px"><button class="primary" type="submit">Save</button><button class="filter" type="button" id="cancel">Cancel</button></div>
+</form>
+</div>
+
+<div class="section">
+<div class="section-head"><h2>All People & Items</h2><div class="tools"><input id="search" placeholder="⌕ Search person or item..."></div></div>
+<div id="list"></div>
+</div>
+
+<div class="section pay-first">
+<div class="section-head"><div><h2 class="warning-title">⚠️ Pay First (Priority List)</h2><div class="small">These people should be paid first.</div></div></div>
+<div id="priorityList"></div>
+</div>
+
+<div class="bottom-grid">
+<div class="recent"><h2>Recent Payments</h2><div id="recentPayments"></div></div>
+<div class="overall"><h2>Overall Summary</h2><div class="overall-row"><span>Total Borrowed</span><b id="overallBorrowed">0 AFN</b></div><div class="overall-row"><span>Total Paid</span><b id="overallPaid">0 AFN</b></div><div class="overall-row"><span>Total Remaining</span><b id="overallRemaining">0 AFN</b></div></div>
+</div>
+<div class="small" style="text-align:center;margin-top:15px">🛡️ Your data is saved locally on this device.</div>
+</div></main></div>
+
+<script>
+"use strict";
+const KEY="my-borrowing-tracker-v2";
+const OLD_KEY="my-borrowing-tracker-v1";
+let data=loadData();
+let editingIndex=null;
+
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("en-US",{maximumFractionDigits:2}).format(Number(n)||0)+" AFN";
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function loadData(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw) return normalize(JSON.parse(raw));
+    const old=localStorage.getItem(OLD_KEY);
+    if(old) { const parsed=normalize(JSON.parse(old)); localStorage.setItem(KEY,JSON.stringify(parsed)); return parsed; }
+  }catch(e){console.error(e)}
+  return [];
+}
+function normalize(arr){
+  if(!Array.isArray(arr)) return [];
+  return arr.map(x=>({
+    id:x.id||crypto.randomUUID?.()||String(Date.now()+Math.random()),
+    name:String(x.name||"").trim(),
+    thing:String(x.thing||"").trim(),
+    borrowed:Math.max(0,Number(x.borrowed)||0),
+    paid:Math.max(0,Number(x.paid)||0),
+    notes:String(x.notes||""),
+    priority:Boolean(x.priority),
+    payments:Array.isArray(x.payments)?x.payments.map(p=>({amount:Math.max(0,Number(p.amount)||0),date:p.date||new Date().toISOString()})):[],
+    createdAt:x.createdAt||new Date().toISOString()
+  })).filter(x=>x.name||x.thing);
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function remaining(x){return Math.max(0,x.borrowed-x.paid)}
+function totalPayments(){return data.reduce((n,x)=>n+x.payments.length,0)}
+
+function render(){
+  const t=data.reduce((a,x)=>{a.b+=x.borrowed;a.p+=x.paid;a.r+=remaining(x);return a},{b:0,p:0,r:0});
+  $("totalBorrowed").textContent=money(t.b); $("totalPaid").textContent=money(t.p); $("totalRemaining").textContent=money(t.r);
+  $("overallBorrowed").textContent=money(t.b); $("overallPaid").textContent=money(t.p); $("overallRemaining").textContent=money(t.r);
+  $("qPeople").textContent=data.length; $("qItems").textContent=data.filter(x=>x.thing).length; $("qPayments").textContent=totalPayments();
+  renderList(); renderPriority(); renderRecent();
+  $("today").innerHTML="▣ &nbsp; "+new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+}
+function renderList(){
+  const q=($("search").value||"").trim().toLowerCase();
+  const rows=data.map((x,i)=>({x,i})).filter(({x})=>(x.name+" "+x.thing+" "+x.notes).toLowerCase().includes(q));
+  $("list").innerHTML=rows.length?rows.map(({x,i})=>{
+    const left=remaining(x);
+    return `<div class="person"><div class="person-head">
+      <div class="person-id"><div class="avatar">${esc(x.name.charAt(0).toUpperCase()||"?")}</div><div><div class="name">${esc(x.name)}</div><div class="thing">📦 ${esc(x.thing)}${x.priority&&left?' · ⚠️ Pay First':''}</div></div></div>
+      <div class="col"><span>Borrowed</span><b class="borrowed">${money(x.borrowed)}</b></div>
+      <div class="col"><span>Paid</span><b class="paid">${money(x.paid)}</b></div>
+      <div class="col"><span>Remaining</span><b class="remaining">${money(left)}</b></div>
+      <div class="person-actions"><button onclick="addPayment(${i})">＋ Pay</button><button onclick="editItem(${i})">Edit</button><button onclick="deleteItem(${i})">×</button></div>
+    </div></div>`;
+  }).join(""):'<div class="empty">No borrowings found.</div>';
+}
+function renderPriority(){
+  const p=data.map((x,i)=>({x,i})).filter(o=>o.x.priority&&remaining(o.x)>0).sort((a,b)=>remaining(b.x)-remaining(a.x));
+  $("priorityList").innerHTML=p.length?p.map((o,i)=>`<div class="priority-row"><div class="priority-left"><div class="rank">${i+1}</div><div><b>${esc(o.x.name)}</b><div class="thing">${esc(o.x.thing)}</div></div></div><div class="remaining">${money(remaining(o.x))}</div><button class="priority-btn" onclick="addPayment(${o.i})">★ Pay</button></div>`).join(""):'<div class="empty">No one is on the Pay First list.</div>';
+}
+function renderRecent(){
+  const entries=[];
+  data.forEach((x,i)=>x.payments.forEach(p=>entries.push({i,name:x.name,amount:p.amount,date:p.date})));
+  entries.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  $("recentPayments").innerHTML=entries.length?entries.slice(0,8).map(p=>`<div class="recent-row"><span><b>${esc(p.name)}</b><br><span class="small">${new Date(p.date).toLocaleString()}</span></span><b>− ${money(p.amount)}</b></div>`).join(""):'<div class="empty">No payments yet.</div>';
+}
+function openForm(i=null){
+  editingIndex=i;
+  $("form").classList.remove("hidden");
+  if(i===null){$("form").reset();$("paid").value=0;$("priority").checked=false}
+  else{
+    const x=data[i]; $("name").value=x.name;$("thing").value=x.thing;$("borrowed").value=x.borrowed;$("paid").value=x.paid;$("notes").value=x.notes;$("priority").checked=x.priority;
+  }
+  $("name").focus();
+}
+function closeForm(){editingIndex=null;$("form").reset();$("paid").value=0;$("priority").checked=false;$("form").classList.add("hidden")}
+$("showForm").onclick=()=>openForm();
+$("navAdd").onclick=()=>openForm();
+$("cancel").onclick=closeForm;
+$("form").onsubmit=e=>{
+  e.preventDefault();
+  const n=$("name").value.trim(), t=$("thing").value.trim(), b=Number($("borrowed").value), p=Number($("paid").value);
+  if(!n||!t)return alert("Please enter the person's name and what you got from them.");
+  if(!Number.isFinite(b)||b<=0)return alert("Enter a valid borrowed amount greater than 0.");
+  if(!Number.isFinite(p)||p<0||p>b)return alert("Paid amount must be between 0 and the borrowed amount.");
+  if(editingIndex===null){
+    const payments=p>0?[{amount:p,date:new Date().toISOString()}]:[];
+    data.push({id:crypto.randomUUID?.()||String(Date.now()),name:n,thing:t,borrowed:b,paid:p,notes:$("notes").value.trim(),priority:$("priority").checked,payments,createdAt:new Date().toISOString()});
+  }else{
+    const x=data[editingIndex], oldPaid=x.paid;
+    x.name=n;x.thing=t;x.borrowed=b;x.paid=p;x.notes=$("notes").value.trim();x.priority=$("priority").checked;
+    if(p>oldPaid)x.payments.push({amount:p-oldPaid,date:new Date().toISOString()});
+    if(p<oldPaid)x.payments.push({amount:-(oldPaid-p),date:new Date().toISOString()});
+  }
+  save();closeForm();
+};
+function addPayment(i){
+  const x=data[i], left=remaining(x);
+  if(left<=0)return alert("This borrowing is already fully paid.");
+  const raw=prompt("How much did you pay?",String(left));
+  if(raw===null)return;
+  const v=Number(raw);
+  if(!Number.isFinite(v)||v<=0||v>left)return alert("Enter a payment greater than 0 and no more than "+money(left)+".");
+  x.paid+=v;x.payments.push({amount:v,date:new Date().toISOString()});save();
+}
+function editItem(i){openForm(i)}
+function deleteItem(i){if(confirm("Delete this borrowing record? This cannot be undone.")){data.splice(i,1);save()}}
+$("resetAll").onclick=()=>{if(confirm("Reset ALL borrowing records? This permanently removes every record from this device.")){data=[];localStorage.removeItem(KEY);localStorage.removeItem(OLD_KEY);closeForm();render()}}
+$("search").oninput=render;
+$("exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="borrowing-tracker-backup.json";a.click();URL.revokeObjectURL(a.href);
+};
+render();
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));
+</script>
+</body>
+</html>
